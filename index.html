@@ -32,7 +32,13 @@
 <section class="right">
 <div class="viewer"><div class="viewerhead"><div><strong>03 / Live 3D structure</strong><br><span>Interactive furniture preview</span></div><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div><div id="scene"><div class="hint">3D preview · drag to orbit · scroll to zoom</div></div></div>
 <div class="stats"><div class="stat"><small>CUTTING PARTS</small><b id="partCount">6</b></div><div class="stat"><small>BOARD AREA</small><b id="area">2.1 m²</b></div><div class="stat"><small>EST. BOARDS</small><b id="boards">1</b></div></div>
-<div class="tablecard"><div class="tablehead"><div><h2>04 / Cutting list</h2><span id="listSub">Part dimensions in millimetres</span></div><div class="actions"><button class="btn light" id="csv">Export CSV</button><button class="btn" id="print">Print / PDF</button></div></div><table><thead><tr><th>Part</th><th>Length</th><th>Width</th><th>Thick.</th><th>Qty</th><th>Material</th><th>Edge notes</th></tr></thead><tbody id="cuts"></tbody></table><p class="note">Board count is an area-based estimate, not an optimised nesting result. Grain direction, defects, cutting sequence and offcuts can increase board requirements.</p></div>
+<div class="tablecard"><div class="tablehead"><div><h2>04 / Cutting list</h2><span id="listSub">Part dimensions in millimetres</span></div><div class="actions"><button class="btn light" id="csv">Export CSV</button><button class="btn" id="print">Print / PDF</button></div></div><table><thead><tr><th>Part</th><th>Length</th><th>Width</th><th>Thick.</th><th>Qty</th><th>Material</th><th>Edge notes</th></tr></thead><tbody id="cuts"></tbody></table><p class="note">The optimiser below creates a practical first-pass layout. Always confirm grain direction, defects, trimming allowance and machine limits before cutting.</p></div>
+<div class="tablecard" id="optimiser">
+<div class="tablehead"><div><h2>05 / Board cutting optimiser</h2><span>Sheet-by-sheet layout · kerf-aware · rotatable parts</span></div><button class="btn" id="optimise">Optimise board layout ↗</button></div>
+<div class="stats" style="margin-bottom:14px"><div class="stat"><small>OPTIMISED SHEETS</small><b id="optSheets">—</b></div><div class="stat"><small>USED AREA</small><b id="optUsed">—</b></div><div class="stat"><small>WASTE AREA</small><b id="optWaste">—</b></div></div>
+<div id="layoutResults"><p class="note">Select “Optimise board layout” to calculate sheet placements. Parts are grouped by thickness so different board thicknesses are not mixed on one sheet.</p></div>
+<p class="note">This is a heuristic guillotine-style shelf layout, not CNC nesting. It may not find the mathematically best arrangement. Rotation is allowed for all listed parts; disable rotation or add grain-direction rules before using this for directional timber or patterned boards.</p>
+</div>
 </section></main><div class="footer">CUTCRAFT 3D · A practical planning tool for carpenters and makers.</div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -56,4 +62,5 @@ function download(data,name,type){let a=document.createElement('a'),u=URL.create
 let saved=localStorage.getItem('cutcraft-project');if(saved){try{let d=JSON.parse(saved);$('project').value=d.project;Object.entries(d.settings).forEach(([k,v])=>{let map={w:'width',h:'height',d:'depth',t:'thick',s:'shelves',b:'back',doors:'doors',material:'material',boardL:'boardL',boardW:'boardW',kerf:'kerf'};if(map[k])$(map[k]).value=v});$('type').value=d.type}catch(e){}}
 init3d();renderList();
 </script>
+<script src="optimizer.js"></script>
 </body></html>
