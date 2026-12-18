@@ -66,11 +66,11 @@
   }
 
   function run() {
-    if (!window.parts || !window.parts.length || !window.dims) throw new Error('Generate the cutting list first.');
-    const d=window.dims();
+    if (typeof parts === 'undefined' || !parts.length || typeof dims !== 'function') throw new Error('Generate the cutting list first.');
+    const d=dims();
     if (!(d.boardW>0 && d.boardL>0)) throw new Error('Enter valid board dimensions.');
     const groups=new Map();
-    window.parts.forEach(p=>{
+    parts.forEach(p=>{
       const key=String(p.t);
       if(!groups.has(key)) groups.set(key,[]);
       groups.get(key).push(p);
